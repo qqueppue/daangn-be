@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">  
+<mapper namespace="com.example.daangn_be.mapper.InventoryMapper">
+  <!-- NavigationBar: GNB, LNB, FNB -->
+  
+  <!-- 메인 NavigationBar 목록 -->
+  <select id="findMainInventory" parameterType="camelmap" resultType="com.example.daangn_be.entity.Inventory">
+    SELECT id, type, link, link_name, external_link, surffix_arrow
+      FROM dbmenu
+     WHERE type='#{NavigationType}' and order_no = 1 and lang='ko'
+     ORDER BY menu_no ASC
+  </select>
+
+  <!-- 서브 NavigationBar 목록 -->
+  <select id="findSubInventory" parameterType="camelmap" resultType="com.example.daangn_be.entity.Inventory">
+    SELECT id, type, link, link_name, external_link, surffix_arrow
+      FROM dbmenu
+     WHERE type='#{NavigationType}' and order_no <> 1 and parent_id='#{linkId}' and lang='ko'
+     ORDER BY order_no ASC
+  </select>
+  
+</mapper> 
